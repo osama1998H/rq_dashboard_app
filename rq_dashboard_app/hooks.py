@@ -1,244 +1,49 @@
+from . import __version__ as app_version
+
 app_name = "rq_dashboard_app"
-app_title = "Rq Dashboard App"
+app_title = "RQ Dashboard"
 app_publisher = "Osama Muhammed"
-app_description = "Rq Dashboard"
+app_description = "RQ Dashboard Integration for Frappe"
 app_email = "osamamoh890@gmail.com"
 app_license = "mit"
-
-# Apps
-# ------------------
-
-# required_apps = []
-
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "rq_dashboard_app",
-# 		"logo": "/assets/rq_dashboard_app/logo.png",
-# 		"title": "Rq Dashboard App",
-# 		"route": "/rq_dashboard_app",
-# 		"has_permission": "rq_dashboard_app.api.permission.has_app_permission"
-# 	}
-# ]
 
 # Includes in <head>
 # ------------------
 
-# include js, css files in header of desk.html
-# app_include_css = "/assets/rq_dashboard_app/css/rq_dashboard_app.css"
-# app_include_js = "/assets/rq_dashboard_app/js/rq_dashboard_app.js"
+app_include_css = "/assets/rq_dashboard_app/css/rq_dashboard.css"
+app_include_js = "/assets/rq_dashboard_app/js/rq_dashboard.js"
 
-# include js, css files in header of web template
-# web_include_css = "/assets/rq_dashboard_app/css/rq_dashboard_app.css"
-# web_include_js = "/assets/rq_dashboard_app/js/rq_dashboard_app.js"
-
-# include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "rq_dashboard_app/public/scss/website"
-
-# include js, css files in header of web form
-# webform_include_js = {"doctype": "public/js/doctype.js"}
-# webform_include_css = {"doctype": "public/css/doctype.css"}
-
-# include js in page
-# page_js = {"page" : "public/js/file.js"}
-
-# include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
-# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
-# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
-
-# Svg Icons
-# ------------------
-# include app icons in desk
-# app_include_icons = "rq_dashboard_app/public/icons.svg"
-
-# Home Pages
-# ----------
-
-# application home page (will override Website Settings)
-# home_page = "login"
-
-# website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
-
-# Generators
-# ----------
-
-# automatically create page for each record of this doctype
-# website_generators = ["Web Page"]
-
-# Jinja
-# ----------
-
-# add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "rq_dashboard_app.utils.jinja_methods",
-# 	"filters": "rq_dashboard_app.utils.jinja_filters"
-# }
-
-# Installation
-# ------------
-
-# before_install = "rq_dashboard_app.install.before_install"
-# after_install = "rq_dashboard_app.install.after_install"
-
-# Uninstallation
-# ------------
-
-# before_uninstall = "rq_dashboard_app.uninstall.before_uninstall"
-# after_uninstall = "rq_dashboard_app.uninstall.after_uninstall"
-
-# Integration Setup
-# ------------------
-# To set up dependencies/integrations with other apps
-# Name of the app being installed is passed as an argument
-
-# before_app_install = "rq_dashboard_app.utils.before_app_install"
-# after_app_install = "rq_dashboard_app.utils.after_app_install"
-
-# Integration Cleanup
+# Website Route Rules
 # -------------------
-# To clean up dependencies/integrations with other apps
-# Name of the app being uninstalled is passed as an argument
 
-# before_app_uninstall = "rq_dashboard_app.utils.before_app_uninstall"
-# after_app_uninstall = "rq_dashboard_app.utils.after_app_uninstall"
+website_route_rules = [
+    {"from_route": "/rq-dashboard/<path:path>", "to_route": "rq-dashboard/index"},
+    {"from_route": "/rq-dashboard", "to_route": "rq-dashboard/index"},
+]
 
-# Desk Notifications
-# ------------------
-# See frappe.core.notifications.get_notification_config
+# Desktop Icons
+# -------------
 
-# notification_config = "rq_dashboard_app.notifications.get_notification_config"
+# Add to desk
+# ------------
 
-# Permissions
-# -----------
-# Permissions evaluated in scripted ways
+# Adds the module to desk
+# modules = ["RQ Dashboard"]
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+# Add to Desk Sidebar
+# -------------------
 
-# DocType Class
-# ---------------
-# Override standard doctype classes
+standard_portal_menu_items = []
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
-
-# Document Events
-# ---------------
-# Hook on document methods and events
-
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
-
-# Scheduled Tasks
+# Add Navbar item
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"rq_dashboard_app.tasks.all"
-# 	],
-# 	"daily": [
-# 		"rq_dashboard_app.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"rq_dashboard_app.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"rq_dashboard_app.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"rq_dashboard_app.tasks.monthly"
-# 	],
-# }
-
-# Testing
-# -------
-
-# before_tests = "rq_dashboard_app.install.before_tests"
-
-# Overriding Methods
-# ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "rq_dashboard_app.event.get_events"
-# }
-#
-# each overriding function accepts a `data` argument;
-# generated from the base implementation of the doctype dashboard,
-# along with any modifications made in other Frappe apps
-# override_doctype_dashboards = {
-# 	"Task": "rq_dashboard_app.task.get_dashboard_data"
-# }
-
-# exempt linked doctypes from being automatically cancelled
-#
-# auto_cancel_exempted_doctypes = ["Auto Repeat"]
-
-# Ignore links to specified DocTypes when deleting documents
-# -----------------------------------------------------------
-
-# ignore_links_on_delete = ["Communication", "ToDo"]
-
-# Request Events
-# ----------------
-# before_request = ["rq_dashboard_app.utils.before_request"]
-# after_request = ["rq_dashboard_app.utils.after_request"]
-
-# Job Events
-# ----------
-# before_job = ["rq_dashboard_app.utils.before_job"]
-# after_job = ["rq_dashboard_app.utils.after_job"]
-
-# User Data Protection
-# --------------------
-
-# user_data_fields = [
-# 	{
-# 		"doctype": "{doctype_1}",
-# 		"filter_by": "{filter_by}",
-# 		"redact_fields": ["{field_1}", "{field_2}"],
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_2}",
-# 		"filter_by": "{filter_by}",
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_3}",
-# 		"strict": False,
-# 	},
-# 	{
-# 		"doctype": "{doctype_4}"
-# 	}
+# This adds a link to the navbar
+# navbar_items = [
+#     {
+#         "item_label": "RQ Dashboard",
+#         "item_type": "Route",
+#         "route": "/rq-dashboard",
+#         "is_standard": 1
+#     }
 # ]
-
-# Authentication and authorization
-# --------------------------------
-
-# auth_hooks = [
-# 	"rq_dashboard_app.auth.validate"
-# ]
-
-# Automatically update python controller files with type annotations for this app.
-# export_python_type_annotations = True
-
-# default_log_clearing_doctypes = {
-# 	"Logging DocType Name": 30  # days to retain logs
-# }
-

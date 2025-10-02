@@ -1,0 +1,80 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("RQ Dashboard") }}{% endblock %}
+
+{% block page_content %}
+<script src="/assets/rq_dashboard_app/js/rq_dashboard.js"></script>
+
+<div class="rq-dashboard-container">
+    <div class="page-header">
+        <h1>{{ _("RQ Dashboard") }}</h1>
+        <p class="text-muted">{{ _("Monitor and manage background job queues") }}</p>
+    </div>
+
+    <div>
+        <button class="btn btn-primary btn-sm" onclick="rq_dashboard.create_test_jobs()">
+            <i class="fa fa-plus"></i> Create Test Jobs
+        </button>
+        <button class="btn btn-default btn-sm" onclick="location.reload()">
+            <i class="fa fa-refresh"></i> Refresh
+        </button>
+    </div>
+    
+    <div class="queues-overview">
+        {% for queue in queues %}
+        <div class="queue-card" data-queue="{{ queue.name }}">
+            <div class="queue-header">
+                <h3>{{ queue.name|title }} Queue</h3>
+                <button class="btn btn-sm btn-danger" onclick="rq_dashboard.empty_queue('{{ queue.name }}')">
+                    <i class="fa fa-trash"></i> Empty Queue
+                </button>
+            </div>
+            <div class="queue-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Queued</div>
+                    <div class="stat-value text-primary">{{ queue.queued }}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Started</div>
+                    <div class="stat-value text-info">{{ queue.started }}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Finished</div>
+                    <div class="stat-value text-success">{{ queue.finished }}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Failed</div>
+                    <div class="stat-value text-danger">{{ queue.failed }}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Scheduled</div>
+                    <div class="stat-value text-warning">{{ queue.scheduled }}</div>
+                </div>
+            </div>
+            <div class="queue-actions">
+                <button class="btn btn-sm btn-default" onclick="rq_dashboard.show_jobs('{{ queue.name }}', 'queued')">
+                    View Queued Jobs
+                </button>
+                <button class="btn btn-sm btn-default" onclick="rq_dashboard.show_jobs('{{ queue.name }}', 'failed')">
+                    View Failed Jobs
+                </button>
+                <button class="btn btn-sm btn-default" onclick="rq_dashboard.show_jobs('{{ queue.name }}', 'finished')">
+                    View Finished Jobs
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="jobs-container" style="display: none;">
+        <div class="jobs-header">
+            <h3 id="jobs-title"></h3>
+            <button class="btn btn-sm btn-default" onclick="rq_dashboard.hide_jobs()">
+                <i class="fa fa-times"></i> Close
+            </button>
+        </div>
+        <div id="jobs-list"></div>
+    </div>
+</div>
+
+{% endblock page_content %}

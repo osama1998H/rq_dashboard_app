@@ -1,0 +1,138 @@
+.rq-dashboard-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.queue-card {
+    background: white;
+    border: 1px solid #d1d8dd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.queue-header h3 {
+    margin: 0;
+    color: #36414c;
+}
+
+.queue-stats {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #8d99a6;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.queue-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.jobs-container {
+    background: white;
+    border: 1px solid #d1d8dd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.jobs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d1d8dd;
+}
+
+.job-item {
+    padding: 15px;
+    border: 1px solid #e8ecef;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    background: #fafbfc;
+}
+
+.job-item:hover {
+    background: #f5f7fa;
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.job-id {
+    font-family: monospace;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.job-func {
+    font-weight: 500;
+    color: #36414c;
+    margin-bottom: 5px;
+}
+
+.job-time {
+    font-size: 12px;
+    color: #8d99a6;
+}
+
+.job-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.job-error {
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.page-header > div:last-child {
+    display: flex;
+    gap: 10px;
